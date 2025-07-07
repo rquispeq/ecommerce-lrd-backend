@@ -1,8 +1,7 @@
 <?php
 
+use App\Http\Controllers\admin\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/ping', function (Request $request) {
-    return response()->json(['message' => 'pong']);
-});
+Route::post('/admin/login', [AuthController::class,'authenticate']);
