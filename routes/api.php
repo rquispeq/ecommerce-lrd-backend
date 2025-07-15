@@ -4,6 +4,7 @@ use App\Http\Controllers\admin\AuthController;
 use App\Http\Controllers\admin\BrandController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\TempImageController;
+use App\Http\Controllers\front\ProductController as FrontProductController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SizeController;
 use Illuminate\Http\Request;
@@ -21,3 +22,6 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('change-product-default-image', [ProductController::class, 'updateDefaultImage']);
     Route::delete('delete-product-image/{id}', [ProductController::class, 'deleteProductImage']);
 });
+
+Route::get('latest-products', [FrontProductController::class, 'latestProducts']);
+Route::get('featured-products', [FrontProductController::class, 'featuredProducts']);
