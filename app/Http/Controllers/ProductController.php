@@ -185,8 +185,8 @@ class ProductController extends Controller
         $product->barcode = $request->barcode;
         $product->save();
 
+        ProductSize::where('product_id', $product->id)->delete();
         if (!empty($request->sizes)) {
-            ProductSize::where('product_id', $product->id)->delete();
             foreach ($request->sizes as $sizeId) {
                 $productSize = new ProductSize();
                 $productSize->size_id = $sizeId;
