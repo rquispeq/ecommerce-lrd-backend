@@ -72,4 +72,16 @@ class ProductController extends Controller
 
         return response()->json($brands);
     }
+
+    public function getProduct($id)
+    {
+        $product = Product::with('product_images', 'product_sizes.size')
+            ->find($id);
+
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        return response()->json($product);
+    }
 }
