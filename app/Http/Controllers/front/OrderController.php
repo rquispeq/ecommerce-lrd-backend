@@ -51,4 +51,21 @@ class OrderController extends Controller
             'id' => $order->id
         ], 201);
     }
+
+    public function getOrderDetail($id, Request $request)
+    {
+        $order = Order::with('order_items')->where('user_id', $request->user()->id)
+            ->where('id', $id)
+            ->first();
+
+        if (!$order) {
+            return response()->json([
+                'message' => 'Order not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'data' => $order
+        ],200);
+    }
 }

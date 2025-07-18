@@ -16,6 +16,7 @@ Route::post('/admin/login', [AuthController::class, 'authenticate']);
 
 Route::group(['middleware' => ['auth:sanctum', 'checkUserRole']], function () {
     Route::post('order', [OrderController::class, 'store']);
+    Route::get('order/{id}', [OrderController::class, 'getOrderDetail']);
 });
 
 Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
