@@ -3,6 +3,7 @@
 use App\Http\Controllers\admin\AuthController;
 use App\Http\Controllers\admin\BrandController;
 use App\Http\Controllers\admin\CategoryController;
+use App\Http\Controllers\admin\OrderController as AdminOrderController;
 use App\Http\Controllers\admin\TempImageController;
 use App\Http\Controllers\front\AccountController;
 use App\Http\Controllers\front\OrderController;
@@ -28,6 +29,9 @@ Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
     Route::post('save-product-image', [ProductController::class, 'saveProductImage']);
     Route::get('change-product-default-image', [ProductController::class, 'updateDefaultImage']);
     Route::delete('delete-product-image/{id}', [ProductController::class, 'deleteProductImage']);
+    Route::get('orders', [AdminOrderController::class,'index']);
+    Route::get('orders/{id}', [AdminOrderController::class,'show']);
+    Route::put('orders/{id}', [AdminOrderController::class,'update']);
 });
 
 Route::get('latest-products', [FrontProductController::class, 'latestProducts']);
