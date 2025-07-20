@@ -54,7 +54,7 @@ class OrderController extends Controller
 
     public function getOrderDetail($id, Request $request)
     {
-        $order = Order::with('order_items')->where('user_id', $request->user()->id)
+        $order = Order::with('order_items', 'order_items.product')->where('user_id', $request->user()->id)
             ->where('id', $id)
             ->first();
 
@@ -66,6 +66,17 @@ class OrderController extends Controller
 
         return response()->json([
             'data' => $order
-        ],200);
+        ], 200);
+    }
+
+    public function getOrders(Request $request)
+    {
+        $orders = Order::where('user_id', $request->user()->id)->get();
+
+        if ($orders->isEmpty()) {
+            return response()->json(['message' => 'Orders not found'], 404);
+        }
+
+        return response()->json(['data' => $orders]);
     }
 }

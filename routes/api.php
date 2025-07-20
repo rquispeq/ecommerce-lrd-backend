@@ -18,6 +18,7 @@ Route::post('/admin/login', [AuthController::class, 'authenticate']);
 Route::group(['middleware' => ['auth:sanctum', 'checkUserRole']], function () {
     Route::post('order', [OrderController::class, 'store']);
     Route::get('order/{id}', [OrderController::class, 'getOrderDetail']);
+    Route::get('user/orders/', [OrderController::class, 'getOrders']);
 });
 
 Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
@@ -29,9 +30,9 @@ Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
     Route::post('save-product-image', [ProductController::class, 'saveProductImage']);
     Route::get('change-product-default-image', [ProductController::class, 'updateDefaultImage']);
     Route::delete('delete-product-image/{id}', [ProductController::class, 'deleteProductImage']);
-    Route::get('orders', [AdminOrderController::class,'index']);
-    Route::get('orders/{id}', [AdminOrderController::class,'show']);
-    Route::put('orders/{id}', [AdminOrderController::class,'update']);
+    Route::get('orders', [AdminOrderController::class, 'index']);
+    Route::get('orders/{id}', [AdminOrderController::class, 'show']);
+    Route::put('orders/{id}', [AdminOrderController::class, 'update']);
 });
 
 Route::get('latest-products', [FrontProductController::class, 'latestProducts']);
