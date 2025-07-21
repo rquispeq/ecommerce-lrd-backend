@@ -4,6 +4,7 @@ use App\Http\Controllers\admin\AuthController;
 use App\Http\Controllers\admin\BrandController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\OrderController as AdminOrderController;
+use App\Http\Controllers\admin\ShippingController;
 use App\Http\Controllers\admin\TempImageController;
 use App\Http\Controllers\front\AccountController;
 use App\Http\Controllers\front\OrderController;
@@ -19,6 +20,7 @@ Route::group(['middleware' => ['auth:sanctum', 'checkUserRole']], function () {
     Route::post('order', [OrderController::class, 'store']);
     Route::get('order/{id}', [OrderController::class, 'getOrderDetail']);
     Route::get('user/orders/', [OrderController::class, 'getOrders']);
+    Route::get('get-shipping', [ShippingController::class, 'getShipping']);
 });
 
 Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
@@ -33,6 +35,8 @@ Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
     Route::get('orders', [AdminOrderController::class, 'index']);
     Route::get('orders/{id}', [AdminOrderController::class, 'show']);
     Route::put('orders/{id}', [AdminOrderController::class, 'update']);
+    Route::get('shipping', [ShippingController::class, 'getShipping']);
+    Route::post('save-shipping', [ShippingController::class, 'updateShipping']);
 });
 
 Route::get('latest-products', [FrontProductController::class, 'latestProducts']);
