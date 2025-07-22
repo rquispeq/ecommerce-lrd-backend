@@ -7,6 +7,7 @@ use App\Http\Controllers\admin\DashboardController;
 use App\Http\Controllers\admin\OrderController as AdminOrderController;
 use App\Http\Controllers\admin\ShippingController;
 use App\Http\Controllers\admin\TempImageController;
+use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\front\AccountController;
 use App\Http\Controllers\front\OrderController;
 use App\Http\Controllers\front\ProductController as FrontProductController;
@@ -39,6 +40,7 @@ Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
     Route::get('shipping', [ShippingController::class, 'getShipping']);
     Route::post('save-shipping', [ShippingController::class, 'updateShipping']);
     Route::get('get-dashboard', [DashboardController::class, 'getGeneralInfo']);
+    Route::get('users',[UserController::class, 'index']);
 });
 
 Route::get('latest-products', [FrontProductController::class, 'latestProducts']);
