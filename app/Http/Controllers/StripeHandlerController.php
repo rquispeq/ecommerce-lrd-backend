@@ -48,7 +48,9 @@ class StripeHandlerController extends Controller
         $data = ['status' => $session->status, 'payment_status' => $session->payment_status, 'payment_intent_id' => $session->payment_intent->id, 'payment_intent_status' => $session->payment_intent->status, 'metadata' => $session->metadata];
 
         $orderId = $session->metadata->order_id;
-        $order = Order::find($orderId);
+        $order = Order::with('order_items', 'order_items.product')->where('user_id', $request->user()->id)
+            ->where('id', $orderId)
+            ->first();
 
         if(!$order){
             return response()->json([
