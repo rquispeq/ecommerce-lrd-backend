@@ -13,16 +13,20 @@ use App\Http\Controllers\front\OrderController;
 use App\Http\Controllers\front\ProductController as FrontProductController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SizeController;
+use App\Http\Controllers\StripeHandlerController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/admin/login', [AuthController::class, 'authenticate']);
-
 Route::group(['middleware' => ['auth:sanctum', 'checkUserRole']], function () {
+    Route::get("validate-checkout-session", [StripeHandlerController::class,'validateCheckoutSession']);
     Route::post('order', [OrderController::class, 'store']);
     Route::get('order/{id}', [OrderController::class, 'getOrderDetail']);
     Route::get('user/orders/', [OrderController::class, 'getOrders']);
     Route::get('get-shipping', [ShippingController::class, 'getShipping']);
+    Route::post('create-stripe-checkout-session',[StripeHandlerController::class, 'stripe']);
+    Route::get("order/check-order-stripe",[ OrderController::class, 'stripe']);
+    Route::put("order/{id}",[OrderController::class,'update']);
 });
 
 Route::group(['middleware' => ['auth:sanctum', 'checkAdminRole']], function () {
