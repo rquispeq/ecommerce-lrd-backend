@@ -126,20 +126,8 @@ class OrderController extends Controller
         $order->payment_method = $request->payment_method;
         $order->save();
 
-        foreach ($request->cart as $key => $item) {
-            $orderItem = new OrderItem();
-            $orderItem->product_id = $item['product_id'];
-            $orderItem->order_id = $order->id;
-            $orderItem->name = $item['title'];
-            $orderItem->size = $item['size'];
-            $orderItem->price = $item['quantity'] * $item['price'];
-            $orderItem->unit_price = $item['price'];
-            $orderItem->quantity = $item['quantity'];
-            $orderItem->save();
-        }
-
         return response()->json([
-            'message' => 'Order updated',
+            'message' => 'Order created',
             'id' => $order->id
         ], 200);
     }
