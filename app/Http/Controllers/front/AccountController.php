@@ -96,5 +96,24 @@ class AccountController extends Controller
         }
     }
 
+    public function changePassword(Request $request)
+    {
+        $user = $request->user();
 
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+
+        $oldPassword = $request->post("old_password");
+        $newPassword = $request->post("new_password");
+
+        if (!Hash::check($oldPassword, $user->password)) {
+            return response()->json(['message' => "Old Password it's not correct", "email" => $user->email], 400);
+        }
+
+        $user->password = Hash::make($newPassword);
+        $user->save();
+
+        return response()->json(['message' => "Password updated"], 200);
+    }
 }
